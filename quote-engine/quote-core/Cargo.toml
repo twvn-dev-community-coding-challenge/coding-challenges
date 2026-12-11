@@ -1,0 +1,15 @@
+# The functional core: ids, units and days in, quotes out. No IO, so its only dependencies are pure: `time`, and `quote-utils` for the name rule. Its own data structures, which know nothing of orders, sit in `collections`.
+[package]
+name = "quote-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+quote-utils.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+proptest = "1"
+
+[lints]
+workspace = true

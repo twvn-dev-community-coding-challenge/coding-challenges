@@ -1,0 +1,24 @@
+# The periphery: the edge (JSON and names → typed values), the data-folder loader, IO, and the plumbing between the core and the outside world (dedupe, the SQLite record of orders), and the state a run changes.
+[package]
+name = "quote-service"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+csv.workspace = true
+quote-core.workspace = true
+quote-utils.workspace = true
+rusqlite = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+tempfile = { workspace = true, optional = true }
+time.workspace = true
+
+[features]
+# The SQLite record of orders (`orders::Orders`). The wasm build turns it off and keeps its record in memory (`record::MemoryRecord`): SQLite is C, and compiling it for wasm32 needs a wasm clang.
+default = ["sqlite"]
+sqlite = ["dep:rusqlite", "dep:tempfile"]
+
+[lints]
+workspace = true
