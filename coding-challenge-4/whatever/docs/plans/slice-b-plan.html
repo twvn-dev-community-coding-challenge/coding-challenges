@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice B Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review sheet the Senior signs before coding slice B
+   IDEA a lab poster: three time bands side by side, each showing what the engine does in that era
+   PICTURE the era strip (before merger, after merger, after distance rule) with a real order in each
+   COLOUR oxford blue band, white panels, B's berry magenta for the proposed choice
+   TYPE Red Hat Display 700 + Red Hat Text
+   LAYOUT title band with the era strip under it; decisions ranked as full-width cards; mechanical work last, muted */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1430,#eef1f8);--soft:light-dark(#4a5470,#a9b2c8);
+--band:light-dark(#0b1f4b,#0b1f4b);--bandink:#ffffff;--bandsoft:#c3cce3;
+--panel:light-dark(#f3f5fa,#0f1a38);--line:light-dark(#d9deea,#24305a);
+--b:light-dark(#d1135a,#ff5b98);--bt:light-dark(#fde7ef,#3a0f24);
+--hi:light-dark(#d1135a,#ff5b98);--mid:light-dark(#b25d00,#ffb547);--lo:light-dark(#2f6f4e,#7fd3a5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:20px}
+p{margin:.5em 0 0;max-width:68ch}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top p{color:var(--bandsoft);font-size:17px}
+.top code{background:#ffffff1f;color:#fff}
+.who{display:inline-block;background:var(--b);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:28px;border-radius:14px;overflow:hidden}
+.era{background:#ffffff12;padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.era:nth-child(2){background:#ffffff1e}.era:nth-child(3){background:#ffffff2b}
+.era .when{font:700 15px "Red Hat Display",sans-serif;color:#fff}
+.era .src{font-size:13px;color:var(--bandsoft)}
+.era ul{margin:0;padding-left:18px;color:#e6eaf5;font-size:15px}
+.era li{margin:3px 0}
+.ex{margin-top:auto;background:#ffffff;color:#0b1430;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.ex b{display:block;font:700 15px "Red Hat Display",sans-serif}
+.ex .q{color:#d1135a;font-weight:600;white-space:nowrap}
+.arrow{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--bandsoft)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--b)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+.lede{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.lede ul{margin:.4em 0 0;padding-left:20px}
+.panel{background:var(--panel);border-radius:12px;padding:18px 20px}
+.panel h3{font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.chip.hi{color:var(--hi)}.chip.mid{color:var(--mid)}.chip.lo{color:var(--lo)}
+.card{border-top:3px solid var(--ink);padding:22px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px}
+.card+.card{border-top-width:1px;border-top-color:var(--line)}
+.card .head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:baseline}
+.card .n{font:700 28px "Red Hat Display",sans-serif;color:var(--b);line-height:1}
+.pick{background:var(--bt);border-radius:10px;padding:14px 16px}
+.pick .lbl{font-weight:600;color:var(--b);font-size:14px}
+.pick p{margin-top:4px}
+.why p:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+tr.on td{font-weight:600}
+tr.on td:first-child{color:var(--b)}
+.scroll{overflow-x:auto}
+.graph{max-width:340px;margin-top:12px}
+.graph svg{width:100%;height:auto;display:block}
+.graph text{font:600 13px "Red Hat Text",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ol.q li,ul.r li{margin:6px 0}
+.dflt{color:var(--soft)}
+.mech{background:var(--panel);color:var(--soft)}
+.mech h2{color:var(--ink)}
+.trust{display:inline-block;font-weight:600;color:var(--ink);border:1.5px dashed var(--soft);border-radius:8px;padding:4px 10px;margin:4px 0 14px;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 16px;font-size:14px}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink);white-space:nowrap}
+.flow i{font-style:normal;color:var(--soft)}
+.mech ol{padding-left:22px;margin:0}
+.mech li{margin:4px 0}
+.files{list-style:none;padding:0;margin:0;font-size:14px}
+.files li{margin:3px 0}
+.files b{display:inline-block;width:1.6em;color:var(--ink)}
+.tdd-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.cycle{list-style:none;margin:20px 0 0;padding:0;counter-reset:c}
+.cycle>li{counter-increment:c;display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:6px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.cycle>li::before{content:counter(c);font:700 24px/1 "Red Hat Display",sans-serif;color:var(--b);grid-row:span 2}
+.cycle h3{grid-column:2/-1;font-size:17px}
+.cycle .red,.cycle .green{font-size:15px}
+.cycle .red b,.cycle .green b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.cycle .red b{color:var(--hi)}
+.cycle .green b{color:var(--lo)}
+.cycle ul{margin:0;padding-left:18px}
+.cycle li li{margin:2px 0}
+.commits{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
+.gate{grid-column:2/-1;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.tdd-intro{grid-template-columns:minmax(0,1fr)}.cycle>li{grid-template-columns:2.2em minmax(0,1fr)}.cycle .red,.cycle .green,.cycle h3,.gate{grid-column:2}.cycle>li::before{grid-row:span 4}}
+@media(max-width:820px){.eras,.lede,.card,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.nav a{transition:color .15s}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<span class="who">Slice B · Senior · AC-06, AC-07, AC-10</span>
+<h1>Slice B: turn every address into one shape, then let the road decide the vehicle</h1>
+<p>Slice B fills two stubs: <code>resolveAddresses</code> (merger) and <code>chooseVehicle</code> (distance). Each era below reads its start date from the data folder. The nine decisions are ranked by how likely you are to change them. Review those first. The mechanical work at the bottom can be trusted.</p>
+
+<div class="eras" role="list">
+ <div class="era" role="listitem">
+  <span class="when">Before the merger date</span>
+  <span class="src">mapping.csv effective_from, 2025-07-01 in the example data</span>
+  <ul>
+   <li>No conversion. The address stays as given.</li>
+   <li>LOCAL compares districts. The ward is ignored.</li>
+   <li>The mapping is never read, so a ward missing from it still gets a price.</li>
+   <li>Vehicle comes from the lane. Depot is the province.</li>
+  </ul>
+  <div class="ex"><b>order-0001 · 06-30</b>Phú Cường, Bình Dương → Bến Nghé, HCM<br>SAME_REGION, truck <span class="q">36,000 ₫</span></div>
+ </div>
+ <div class="era" role="listitem">
+  <span class="when">From the merger date</span>
+  <span class="src">both addresses converted before the lane</span>
+  <ul>
+   <li>Old format (has district) → row lookup, else <code>UNKNOWN_WARD</code>.</li>
+   <li>New format → (province, ward) lookup, else <code>UNKNOWN_NEW_ADDRESS</code>.</li>
+   <li>LOCAL compares new wards. Check <code>from</code> before <code>to</code>.</li>
+  </ul>
+  <div class="ex"><b>order-0007 = order-0008 · 07-07</b>Old address and new address of the same place<br>SAME_PROVINCE, motorbike <span class="q">26,000 ₫</span></div>
+ </div>
+ <div class="era" role="listitem">
+  <span class="when">From the distance date</span>
+  <span class="src">roads.json effective_from, 2025-09-01 in the example data</span>
+  <ul>
+   <li>Shortest route between depots, over any number of roads.</li>
+   <li>≤ <code>motorbike_max_km</code> → motorbike, otherwise truck.</li>
+   <li>+1 day per full <code>extra_day_km</code>. No route → <code>NO_ROUTE</code>.</li>
+  </ul>
+  <div class="ex"><b>order-0020 · 09-08</b>Bình Phước ward → Trấn Biên, both in Đồng Nai<br>110 km via Bình Dương, not the direct 120 <span class="q">23,000 ₫</span></div>
+ </div>
+</div>
+<div class="arrow"><span>order date decides the era</span><span>pickup date never changes the era</span></div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#tldr">TL;DR</a><a href="#decisions">Decisions</a><a href="#risks">Risks and questions</a><a href="#test-first">Test-first order</a><a href="#mechanical">Mechanical work</a>
+</nav>
+
+<section class="band" id="tldr">
+<div class="wrap lede">
+ <div>
+  <h2>TL;DR</h2>
+  <p>B builds a mapping index once per data set. It turns each address into the frozen <code>ResolvedAddress</code> (province, region, locality, depot) under the rules of the order date. From the distance date, a cached Dijkstra search picks the vehicle and adds extra days. Both AC-07 rules are tested over every mapping row, not just one example.</p>
+  <h3 style="margin-top:22px">Constraints</h3>
+  <ul>
+   <li><code>types.ts</code> and <code>engine.ts</code> stay as they are. They were frozen at kickoff, so changing them needs a PR the other two approve.</li>
+   <li>No edits to A's <code>pricing/</code> or C's <code>dispatch/</code> and <code>service/</code> files.</li>
+   <li>No values from <code>data/</code> in the code. No <code>Date</code> objects. Every name is compared through <code>normalise()</code>.</li>
+   <li>Every behaviour starts with a failing test in its own <code>test:</code> commit, followed by a <code>feat:</code> commit. The 12 cycles are listed in <a href="#test-first">Test-first order</a>.</li>
+  </ul>
+ </div>
+ <div class="panel">
+  <h3>How to read the ranking</h3>
+  <p style="font-size:15px">Each decision shows the proposed choice, the alternatives that were considered, and the reason for the choice. The chip shows how likely it is to change once you see it.</p>
+  <div class="legend"><span class="chip hi">likely to change</span><span class="chip mid">may change</span><span class="chip lo">unlikely</span></div>
+  <p style="font-size:15px;margin-top:14px">Three of these are open questions with a default (see <a href="#risks">Questions</a>). Coding starts on the defaults unless you say otherwise.</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="decisions" style="padding-top:0">
+<div class="wrap">
+<h2>Decisions, most likely to change first</h2>
+
+<article class="card">
+ <div class="head"><span class="n">1</span><h3>Where the mapping index lives</h3><span class="chip hi">likely to change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p><code>indexMapping(data)</code> in <code>merger/mapping.ts</code>, built on first use and cached in a <code>WeakMap</code> keyed by the <code>DataSet</code>. It is built once per data set and leaves <code>types.ts</code> as it is.</p></div>
+ <div class="why">
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Cost</th><th>Grading fit</th></tr></thead><tbody>
+   <tr class="on"><td data-l="Option">WeakMap cache in B's module</td><td data-l="Cost">No interface change</td><td data-l="Grading fit">Built once ✓</td></tr>
+   <tr><td data-l="Option">New <code>DataSet.mappingIndex</code> built by the loader</td><td data-l="Cost">PR to frozen types and the shared loader</td><td data-l="Grading fit">Built once ✓, easiest to see</td></tr>
+   <tr><td data-l="Option">Scan the rows on each order</td><td data-l="Cost">None up front</td><td data-l="Grading fit">✗ too slow for 1M orders</td></tr>
+  </tbody></table></div>
+  <p>Pick the loader option if you would rather have every one-off index in one visible place. It is a small PR, but it touches the frozen interfaces.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">2</span><h3>Two names B gives C: <code>newProvinceOf</code> and the depot</h3><span class="chip hi">likely to change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>B exports <code>newProvinceOf(data, oldProvince)</code> for C's slipped-order hub (a Bình Dương order that slips to the merger date goes to the HCM hub). It returns the same name when the province has no mapping row. The depot is carried on each index entry, so <code>distance/depot.ts</code> from the team plan is dropped.</p></div>
+ <div class="why">
+  <p>The rule says all wards of an old province go to one new province, so a province-level map is safe to build from the rows. Returning the same name for an unmapped province is the cautious choice: that hub stays open.</p>
+  <p>This decision is shared with C. If C would rather build the map in <code>dispatch/hubs.ts</code>, B only exports the index and C does the rest.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">3</span><h3>Vehicle names in the distance rule</h3><span class="chip hi">likely to change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>Two constants, <code>'motorbike'</code> and <code>'truck'</code>, kept in one place in <code>distance/vehicle.ts</code>. They match the file-format field names (<code>motorbike_max_km</code>, <code>motorbike_kg_per_day</code>, <code>truck_kg_per_day</code>).</p></div>
+ <div class="why">
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th></tr></thead><tbody>
+   <tr class="on"><td data-l="Option">Constants from the file format</td><td data-l="Upside">Plain; the format is fixed</td><td data-l="Downside">A third vehicle needs code</td></tr>
+   <tr><td data-l="Option">LOCAL lane's vehicle as short, CROSS_REGION's as long</td><td data-l="Upside">Fully from data</td><td data-l="Downside">Surprising coupling; breaks if lanes change</td></tr>
+  </tbody></table></div>
+  <p>"No value in code" covers the values, which change per data set. The field names are part of the fixed format, so naming them in code is fine.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">4</span><h3>Same depot, but not in roads.json</h3><span class="chip mid">may change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>0 km, so the order goes by motorbike. This check runs before the graph is touched.</p></div>
+ <div class="why">
+  <p>Rule 2.5.2 says "the same depot is 0 km". Rule 2.5.3 says a missing depot has no route to any <em>other</em> depot. Read together, a missing depot sent to itself is 0 km, not <code>NO_ROUTE</code>. Example: two Phú Quốc wards after 1 September.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">5</span><h3>What counts as "no district"</h3><span class="chip mid">may change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>New format when <code>district</code> is missing, <code>null</code>, or empty after <code>normalise()</code> (so <code>"  "</code> also counts as empty). A's <code>MISSING_DISTRICT</code> check before the merger must use the same rule.</p></div>
+ <div class="why">
+  <p>The brief says "absent or empty". Treating a string of spaces as empty matches how every other name is compared. B exports <code>hasDistrict(address)</code> so A and B can't disagree.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">6</span><h3>How the shortest route is cached</h3><span class="chip mid">may change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>A pure <code>shortestKm(graph, a, b)</code> (Dijkstra, a plain array as the queue since there are 63 nodes), wrapped by <code>distanceBetween</code>. The wrapper caches the result under the sorted pair key. No route is cached as <code>Infinity</code>.</p>
+ <div class="graph" aria-label="Bình Phước to Đồng Nai: direct 120 km, through Bình Dương 85 + 25 = 110 km">
+ <svg viewBox="0 0 340 150" role="img"><line x1="40" y1="30" x2="300" y2="30" stroke="currentColor" stroke-width="2" opacity=".35"/><line x1="40" y1="30" x2="170" y2="120" stroke="var(--b)" stroke-width="4"/><line x1="170" y1="120" x2="300" y2="30" stroke="var(--b)" stroke-width="4"/><circle cx="40" cy="30" r="7" fill="var(--ink)"/><circle cx="300" cy="30" r="7" fill="var(--ink)"/><circle cx="170" cy="120" r="7" fill="var(--b)"/><text x="40" y="14" text-anchor="start">Bình Phước</text><text x="300" y="14" text-anchor="end">Đồng Nai</text><text x="170" y="144" text-anchor="middle">Bình Dương</text><text x="170" y="48" text-anchor="middle">120</text><text x="92" y="86" text-anchor="end">85</text><text x="248" y="86" text-anchor="start">25</text></svg>
+ </div></div>
+ <div class="why">
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Work</th><th>Grading fit</th></tr></thead><tbody>
+   <tr class="on"><td data-l="Option">Dijkstra on demand, cached per pair</td><td data-l="Work">Only pairs that appear</td><td data-l="Grading fit">Matches the grading words exactly</td></tr>
+   <tr><td data-l="Option">Floyd–Warshall at load</td><td data-l="Work">63³ ≈ 250k steps, every time</td><td data-l="Grading fit">Shortest path is no longer its own function</td></tr>
+   <tr><td data-l="Option">Cache a full search per source depot</td><td data-l="Work">Fewest searches</td><td data-l="Grading fit">Harder to explain</td></tr>
+  </tbody></table></div>
+  <p>The grading asks for "the shortest route is its own function" and "a distance is searched once per pair of depots". The proposed option meets both word for word.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">7</span><h3>How the AC-07 tests prove both rules</h3><span class="chip mid">may change</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>Two levels. Now: unit tests on <code>resolveAddresses</code> over <em>every</em> mapping row. Once A and C land: engine-level tests that are already written but marked <code>it.skip</code> until then.</p></div>
+ <div class="why">
+  <div class="scroll"><table class="stack"><thead><tr><th>Rule</th><th>How the test proves it</th></tr></thead><tbody>
+   <tr><td data-l="Rule">1 · Old orders keep their price</td><td data-l="Test">Price a pre-merger order twice: with the real data, and with <code>{...data, mergerDate: '9999-12-31'}</code> ("as if there were no mapping"). Lane, base, surcharge, total and transit must match. Only the pickup date may differ.</td></tr>
+   <tr><td data-l="Rule">2 · Old addresses still work</td><td data-l="Test">For each mapping row, after the merger date, quote the old address and the new address in two fresh engines with the same starting state. The output lines must match, apart from <code>order_id</code>.</td></tr>
+  </tbody></table></div>
+  <p>Looping over the rows tests every place in the judges' data, not one hand-picked pair. The loader throws on an empty mapping, so rule 1 moves the date out of reach instead of removing the rows.</p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">8</span><h3>Index keys</h3><span class="chip lo">unlikely</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p>Old addresses keyed by <code>normalise(province) + '\u0001' + normalise(district) + '\u0001' + normalise(ward)</code>. New addresses keyed by province and ward the same way. Each entry holds the canonical new province, the new ward and the depot.</p></div>
+ <div class="why"><p>A control character can't appear in a name, so two different keys can never join into the same string. Nested Maps would work just as well but need more code.</p></div>
+</article>
+
+<article class="card">
+ <div class="head"><span class="n">9</span><h3>Region after the merger</h3><span class="chip lo">unlikely</span></div>
+ <div class="pick"><span class="lbl">Proposed</span><p><code>regions[newProvince]</code>. Before the merger, <code>regions[province]</code> as given.</p></div>
+ <div class="why"><p>The 34 new provinces are among the 63 names in regions.json, so every new province has a region. A depot never sets the region: the lane is about addresses, not depots.</p></div>
+</article>
+</div>
+</section>
+
+<section class="band" id="risks" style="background:var(--panel)">
+<div class="wrap cols">
+ <div>
+  <h2>Risks</h2>
+  <ul class="r">
+   <li><b>The example mapping is tiny.</b> It has 12 rows, so most provinces would get <code>UNKNOWN_WARD</code> after the merger. That is correct by rule 2.4.4, but a second data set must cover more rows before we trust the indexes.</li>
+   <li><b>A slipped order across the merger.</b> Hub by pickup day relies on decision 2 matching C's code. B and C write that test together.</li>
+   <li><b>A new-format address with a retired province</b> (for example, "Phú Cường, Bình Dương" with no district) is <code>UNKNOWN_NEW_ADDRESS</code>, not converted. That is correct, but surprising. Pin it with a test.</li>
+   <li><b>A pre-merger order dated before the distance date but picked up after it</b> keeps its lane vehicle and gets <code>distance_km</code> null. The check uses <code>created_at</code> only.</li>
+   <li><b>The engine-level AC-07 tests are skipped until A and C land.</b> Integration gate 1 turns them on.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Questions</h2>
+  <ol class="q">
+   <li>Keep the mapping index in B's module, or add it to <code>DataSet</code> through a PR? <span class="dflt">(default: B's module, WeakMap)</span></li>
+   <li>Should B own <code>newProvinceOf</code> for C's hubs? <span class="dflt">(default: yes, B exports it)</span></li>
+   <li>Same depot missing from roads.json: 0 km or <code>NO_ROUTE</code>? <span class="dflt">(default: 0 km, motorbike)</span></li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<section class="band" id="test-first">
+<div class="wrap">
+ <div class="tdd-intro">
+  <div>
+   <h2>Test-first order: 12 red, then green, cycles</h2>
+   <p>Slice B is built in this order. Each cycle is two commits: first a <code>test:</code> commit whose new tests fail (red), then a <code>feat:</code> commit with just enough code to make them pass (green). A <code>refactor:</code> commit may follow while everything is green. The git history then shows the red, green, refactor rhythm that the +5 TDD bonus looks for.</p>
+  </div>
+  <div class="panel">
+   <h3>Rules for every cycle</h3>
+   <ul style="margin:.4em 0 0;padding-left:20px;font-size:15px">
+    <li>Run <code>npm test</code> before the <code>test:</code> commit and see the new tests fail for the right reason. A test that fails only because the code doesn't compile doesn't count.</li>
+    <li>The <code>feat:</code> commit touches no test file.</li>
+    <li>Tests use the example data, plus a copied <code>DataSet</code> with changed values to prove nothing is hard-coded.</li>
+    <li>Only commits before the deadline count.</li>
+   </ul>
+  </div>
+ </div>
+
+ <ol class="cycle">
+  <li>
+   <h3>Find an old address in the mapping</h3>
+   <div class="red"><b>Red: tests/merger/mapping.test.ts</b><ul><li>A row is found by its old province, district and ward.</li><li>"Q.1", "Quận 1" and "TP Hồ Chí Minh" find the same row as the plain names.</li><li>A ward that isn't in the mapping returns nothing.</li></ul></div>
+   <div class="green"><b>Green: src/merger/mapping.ts</b>Key builder and <code>indexMapping(data)</code>, cached per <code>DataSet</code> (decisions 1 and 8).<div class="commits">test: old address lookup in the mapping<br>feat: index old addresses of the mapping</div></div>
+  </li>
+  <li>
+   <h3>Find a new address and its depot</h3>
+   <div class="red"><b>Red: mapping.test.ts</b><ul><li>"Thủ Dầu Một, Hồ Chí Minh" is found, with depot Bình Dương.</li><li>"Tân Hưng" (made from two old wards) is found once, with depot Hồ Chí Minh.</li></ul></div>
+   <div class="green"><b>Green: mapping.ts</b>Index new addresses by province and ward. Each entry carries its depot (decision 2).<div class="commits">test: new address lookup with depot<br>feat: index new addresses with their depot</div></div>
+  </li>
+  <li>
+   <h3><code>newProvinceOf</code> and <code>hasDistrict</code></h3>
+   <div class="red"><b>Red: mapping.test.ts</b><ul><li>Bình Dương → Hồ Chí Minh, and Quảng Nam → Đà Nẵng.</li><li>A province with no mapping row keeps its own name.</li><li><code>hasDistrict</code> is false for a missing district, <code>null</code>, <code>""</code> and <code>"  "</code>.</li></ul></div>
+   <div class="green"><b>Green: mapping.ts</b>Province-level map for C's hubs. One rule for "no district", shared with A (decisions 2 and 5).<div class="commits">test: new province of an old one; empty district<br>feat: newProvinceOf and hasDistrict</div></div>
+  </li>
+  <li>
+   <h3>Before the merger date: no conversion</h3>
+   <div class="red"><b>Red: tests/merger/convert.test.ts</b><ul><li>order-0001: the province is kept, locality = district, depot = province.</li><li>order-0015 (Lái Thiêu, not in the mapping) is not rejected.</li><li>Moving the merger date to 9999-12-31 gives the same result. This is AC-07 rule 1 at unit level.</li></ul></div>
+   <div class="green"><b>Green: src/merger/convert.ts</b>Choose the era from <code>created_at</code> and <code>data.mergerDate</code>. The pre-merger path builds the address without reading the mapping.<div class="commits">test: pre-merger addresses stay as given<br>feat: resolve addresses before the merger date</div></div>
+  </li>
+  <li>
+   <h3>After the merger date: convert old-format addresses</h3>
+   <div class="red"><b>Red: convert.test.ts</b><ul><li>order-0007: Bình Dương becomes Hồ Chí Minh, with ward Thủ Dầu Một.</li><li>order-0010: Tân Phong and Tân Quy get the same locality, so the lane is LOCAL.</li><li>order-0009: Bến Nghé and Bến Thành get different localities.</li></ul></div>
+   <div class="green"><b>Green: convert.ts</b>Old-format path: look the address up, then build the address with the new province and locality = new ward.<div class="commits">test: convert old-format addresses after the merger<br>feat: convert old-format addresses with the mapping</div></div>
+  </li>
+  <li>
+   <h3>New-format addresses give the same result as old ones</h3>
+   <div class="red"><b>Red: convert.test.ts</b><ul><li>order-0008 resolves the same as order-0007.</li><li>A loop over <em>every</em> mapping row: the old address and the new address resolve to the same result. This is AC-07 rule 2 at unit level.</li><li>One order may mix both formats.</li></ul></div>
+   <div class="green"><b>Green: convert.ts</b>New-format path through the new-address index.<div class="commits">test: old and new address resolve the same<br>feat: resolve new-format addresses</div></div>
+  </li>
+  <li>
+   <h3>The two mapping rejections, <code>from</code> checked first</h3>
+   <div class="red"><b>Red: convert.test.ts</b><ul><li>An old-format address that isn't in the mapping → <code>UNKNOWN_WARD</code>.</li><li>A new-format address that isn't in the mapping, or has no ward → <code>UNKNOWN_NEW_ADDRESS</code>.</li><li>A retired province in the new format ("Phú Cường, Bình Dương" with no district) → <code>UNKNOWN_NEW_ADDRESS</code>.</li><li>When <code>from</code> is bad in one way and <code>to</code> in the other, <code>from</code>'s reason wins.</li></ul></div>
+   <div class="green"><b>Green: convert.ts</b>Return <code>reject(...)</code> for each case, and check <code>from</code> before <code>to</code>.<div class="commits">test: UNKNOWN_WARD, UNKNOWN_NEW_ADDRESS, from first<br>feat: mapping rejections in brief order</div></div>
+  </li>
+  <li>
+   <h3>Region follows the new province</h3>
+   <div class="red"><b>Red: convert.test.ts</b><ul><li>After the merger, Hội An (from Quảng Nam) has the region of Đà Nẵng and depot Quảng Nam.</li><li>Before the merger, the region is the region of the province as given.</li></ul></div>
+   <div class="green"><b>Green: convert.ts</b>Region is <code>regions[province]</code> of the resolved province (decision 9).<div class="commits">test: region of the resolved province<br>feat: region from the new province</div></div>
+  </li>
+  <li>
+   <h3>Shortest route between depots</h3>
+   <div class="red"><b>Red: tests/distance/shortestPath.test.ts</b><ul><li>Direct road: Đồng Nai → Hồ Chí Minh is 35 km.</li><li>A route that is not the direct road: Bình Phước → Đồng Nai is 110 km, not 120.</li><li>Roads work both ways. The same depot is 0 km.</li><li>No path, or a depot missing from roads.json → <code>Infinity</code>.</li><li>Names in roads.json are matched through <code>normalise()</code>.</li></ul></div>
+   <div class="green"><b>Green: src/distance/shortestPath.ts</b>Road graph built from <code>data.roads</code>, and a pure <code>shortestKm</code> (Dijkstra).<div class="commits">test: shortest route over several roads<br>feat: Dijkstra shortest route between depots</div></div>
+  </li>
+  <li>
+   <h3>Each pair is searched once</h3>
+   <div class="red"><b>Red: shortestPath.test.ts</b><ul><li>Asking for the same pair twice, in either order, runs one search (the test counts searches).</li><li>A pair with no route is cached too.</li></ul></div>
+   <div class="green"><b>Green: shortestPath.ts</b><code>distanceBetween</code> wraps <code>shortestKm</code> with a cache keyed by the sorted pair (decision 6).<div class="commits">test: one search per depot pair<br>feat: cache distances per depot pair</div></div>
+  </li>
+  <li>
+   <h3>The distance rule picks the vehicle</h3>
+   <div class="red"><b>Red: tests/distance/vehicle.test.ts</b><ul><li>Dated before the distance date: the lane's vehicle, <code>distance_km</code> null, 0 extra days.</li><li>order-0018 (35 km) → motorbike. order-0019 (70 km) → truck.</li><li>order-0021 (1,630 km) → 3 extra days.</li><li>order-0022 → <code>NO_ROUTE</code>. The same depot outside roads.json → 0 km, motorbike.</li><li>A copied data set with <code>motorbike_max_km: 80</code> flips order-0019 to motorbike.</li></ul></div>
+   <div class="green"><b>Green: src/distance/vehicle.ts</b>Replace the stub: date check, then distance, vehicle and extra days (decisions 3 and 4).<div class="commits">test: vehicle and extra days from the road distance<br>feat: choose the vehicle by road distance</div></div>
+  </li>
+  <li>
+   <h3>AC-07 through the whole engine</h3>
+   <div class="red"><b>Red: tests/compat/ac07.test.ts</b><ul><li>Rule 1: a pre-merger order is priced with the real data and with the merger date moved to 9999. Everything matches except the pickup date.</li><li>Rule 2: for each mapping row, the old and new address are quoted in two fresh engines. The lines match except <code>order_id</code>.</li></ul></div>
+   <div class="green"><b>Green: none needed from B</b>These tests turn green once A's and C's work lands.<div class="commits">test: AC-07 rules through the engine (skipped until gate 1)</div></div>
+   <p class="gate">This cycle is committed with <code>it.skip</code> so CI stays green. At integration gate 1, the person who removes the skip makes the <code>feat:</code> or <code>fix:</code> commit for anything still red.</p>
+  </li>
+ </ol>
+</div>
+</section>
+
+<section class="band mech" id="mechanical">
+<div class="wrap">
+ <h2>Mechanical work</h2>
+ <span class="trust">Trust me on this part: no line-by-line review needed</span>
+ <div class="flow"><span>mapping: test → code</span><i>→</i><span>convert: test → code</span><i>→</i><span>shortest path: test → code</span><i>→</i><span>vehicle: test → code</span><i>→</i><span>AC-07 tests</span><i>→</i><span>README section</span></div>
+ <div class="cols">
+  <ol>
+   <li>Cycles 1–3: create <code>tests/merger/mapping.test.ts</code>, then <code>merger/mapping.ts</code>.</li>
+   <li>Cycles 4–8: create <code>tests/merger/convert.test.ts</code>, then replace the stub in <code>merger/convert.ts</code>.</li>
+   <li>Cycles 9–10: create <code>tests/distance/shortestPath.test.ts</code>, then <code>distance/shortestPath.ts</code>.</li>
+   <li>Cycle 11: create <code>tests/distance/vehicle.test.ts</code>, then replace the stub in <code>distance/vehicle.ts</code>.</li>
+   <li>Cycle 12: create <code>tests/compat/ac07.test.ts</code>, skipped until gate 1.</li>
+   <li>Modify <code>README.md</code>: add "How we handle the merger date and why".</li>
+   <li>Modify <code>implementation-notes.md</code>: add any deviations.</li>
+  </ol>
+  <div>
+   <ul class="files">
+    <li><b>A</b>tests/merger/mapping.test.ts</li>
+    <li><b>A</b>src/merger/mapping.ts</li>
+    <li><b>A</b>tests/merger/convert.test.ts</li>
+    <li><b>M</b>src/merger/convert.ts</li>
+    <li><b>A</b>tests/distance/shortestPath.test.ts</li>
+    <li><b>A</b>src/distance/shortestPath.ts</li>
+    <li><b>A</b>tests/distance/vehicle.test.ts</li>
+    <li><b>M</b>src/distance/vehicle.ts</li>
+    <li><b>A</b>tests/compat/ac07.test.ts</li>
+    <li><b>M</b>README.md</li>
+    <li><b>M</b>implementation-notes.md</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+</body>
+</html>

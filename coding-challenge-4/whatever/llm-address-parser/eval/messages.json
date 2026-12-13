@@ -1,0 +1,578 @@
+[
+  {
+    "id": "first-01",
+    "set": "first",
+    "kinds": ["clean"],
+    "date": "2025-07-07",
+    "text": "Gửi 1,5kg từ Phường Phú Cường, TP Thủ Dầu Một, Tỉnh Bình Dương đến Phường Bến Nghé, Quận 1, TP Hồ Chí Minh",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 1500
+    }
+  },
+  {
+    "id": "first-02",
+    "set": "first",
+    "kinds": ["clean", "new address"],
+    "date": "2025-07-07",
+    "text": "Từ Trấn Biên, Đồng Nai đến Sài Gòn, Hồ Chí Minh, 1500g",
+    "expect": {
+      "from": "Trấn Biên, Đồng Nai",
+      "to": "Sài Gòn, Hồ Chí Minh",
+      "weight_g": 1500
+    }
+  },
+  {
+    "id": "first-03",
+    "set": "first",
+    "kinds": ["clean"],
+    "date": "2025-06-30",
+    "text": "800g từ Hàng Bạc, Hoàn Kiếm, Hà Nội tới Hàng Đào, Hoàn Kiếm, Hà Nội",
+    "expect": {
+      "from": "Hàng Bạc, Hoàn Kiếm, Hà Nội",
+      "to": "Hàng Đào, Hoàn Kiếm, Hà Nội",
+      "weight_g": 800
+    }
+  },
+  {
+    "id": "first-04",
+    "set": "first",
+    "kinds": ["short forms"],
+    "date": "2025-07-07",
+    "text": "giao giúp e 1.5kg từ p.Phú Cường TDM Bình Dương qua Bến Nghé q1 sài gòn nha",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 1500
+    }
+  },
+  {
+    "id": "first-05",
+    "set": "first",
+    "kinds": ["short forms"],
+    "date": "2025-07-07",
+    "text": "ship 2 ký từ bến thành q1 hcm ra hàng bạc hoàn kiếm hn ạ",
+    "expect": {
+      "from": "Bến Thành, Quận 1, Hồ Chí Minh",
+      "to": "Hàng Bạc, Hoàn Kiếm, Hà Nội",
+      "weight_g": 2000
+    }
+  },
+  {
+    "id": "first-06",
+    "set": "first",
+    "kinds": ["short forms", "noise"],
+    "date": "2025-07-07",
+    "text": "shop ơi lấy ở Tân Quy Q7 SG giao Minh An Hội An Quảng Nam, 3kg, sđt 0900000000",
+    "expect": {
+      "from": "Tân Quy, Quận 7, Hồ Chí Minh",
+      "to": "Minh An, Hội An, Quảng Nam",
+      "weight_g": 3000
+    }
+  },
+  {
+    "id": "first-07",
+    "set": "first",
+    "kinds": ["short forms"],
+    "date": "2025-07-07",
+    "text": "e gửi từ dương đông pq kiên giang về tân phong q.7 tphcm, hàng 5 cân",
+    "expect": {
+      "from": "Dương Đông, Phú Quốc, Kiên Giang",
+      "to": "Tân Phong, Quận 7, Hồ Chí Minh",
+      "weight_g": 5000
+    }
+  },
+  {
+    "id": "first-08",
+    "set": "first",
+    "kinds": ["delivery first", "short forms"],
+    "date": "2025-07-07",
+    "text": "Nhận hàng: Thạch Thang, Hải Châu, ĐN. Gửi từ: Quang Vinh, Biên Hòa, Đồng Nai. Nặng 1kg2",
+    "expect": {
+      "from": "Quang Vinh, Biên Hòa, Đồng Nai",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 1200
+    }
+  },
+  {
+    "id": "first-09",
+    "set": "first",
+    "kinds": ["weight words"],
+    "date": "2025-07-07",
+    "text": "cần ship gấp 7 lạng từ hàng đào hà nội sang hàng bạc hà nội nhé",
+    "expect": {
+      "from": "Hàng Đào, Hoàn Kiếm, Hà Nội",
+      "to": "Hàng Bạc, Hoàn Kiếm, Hà Nội",
+      "weight_g": 700
+    }
+  },
+  {
+    "id": "first-10",
+    "set": "first",
+    "kinds": ["weight words"],
+    "date": "2025-07-07",
+    "text": "lấy hàng Biên Hoà phường Quang Vinh, trả hàng Bến Nghé quận nhất Sài Gòn, 2 ký rưỡi",
+    "expect": {
+      "from": "Quang Vinh, Biên Hòa, Đồng Nai",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 2500
+    }
+  },
+  {
+    "id": "first-11",
+    "set": "first",
+    "kinds": ["no accents"],
+    "date": "2025-07-07",
+    "text": "tu phu cuong thu dau mot binh duong den ben nghe quan 1 ho chi minh 1500g",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 1500
+    }
+  },
+  {
+    "id": "first-12",
+    "set": "first",
+    "kinds": ["no accents"],
+    "date": "2025-07-07",
+    "text": "gui 2kg tu hang bac hoan kiem ha noi vao ben thanh q1 sai gon",
+    "expect": {
+      "from": "Hàng Bạc, Hoàn Kiếm, Hà Nội",
+      "to": "Bến Thành, Quận 1, Hồ Chí Minh",
+      "weight_g": 2000
+    }
+  },
+  {
+    "id": "first-13",
+    "set": "first",
+    "kinds": ["no accents"],
+    "date": "2025-07-07",
+    "text": "gui tu duong dong phu quoc kien giang toi thach thang hai chau da nang 900gr",
+    "expect": {
+      "from": "Dương Đông, Phú Quốc, Kiên Giang",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 900
+    }
+  },
+  {
+    "id": "first-14",
+    "set": "first",
+    "kinds": ["wrong accents"],
+    "date": "2025-07-07",
+    "text": "từ phú cừơng thủ dầu 1 bình dương tới bến nghe quận 1 hcm 1kg",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 1000
+    }
+  },
+  {
+    "id": "first-15",
+    "set": "first",
+    "kinds": ["misspelled"],
+    "date": "2025-07-07",
+    "text": "từ Hàng Bạcc, Hoàn Kím, Hà Nọi đến Thạch Thanh, Hải Châu, Đà Nẵng 1kg",
+    "expect": {
+      "from": "Hàng Bạc, Hoàn Kiếm, Hà Nội",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 1000
+    }
+  },
+  {
+    "id": "first-16",
+    "set": "first",
+    "kinds": ["new address"],
+    "date": "2025-07-07",
+    "text": "1kg từ phường Thủ Dầu Một, TP.HCM tới phường Bến Thành, TP.HCM",
+    "expect": {
+      "from": "Thủ Dầu Một, Hồ Chí Minh",
+      "to": "Bến Thành, Hồ Chí Minh",
+      "weight_g": 1000
+    }
+  },
+  {
+    "id": "first-17",
+    "set": "first",
+    "kinds": ["new address"],
+    "date": "2025-07-07",
+    "text": "gửi từ phường Sài Gòn (TP.HCM) đến phường Hải Châu (Đà Nẵng), 2kg",
+    "expect": {
+      "from": "Sài Gòn, Hồ Chí Minh",
+      "to": "Hải Châu, Đà Nẵng",
+      "weight_g": 2000
+    }
+  },
+  {
+    "id": "first-18",
+    "set": "first",
+    "kinds": ["new address"],
+    "date": "2025-07-07",
+    "text": "p. Hội An đà nẵng -> p. Hoàn Kiếm hà nội, 600g",
+    "expect": {
+      "from": "Hội An, Đà Nẵng",
+      "to": "Hoàn Kiếm, Hà Nội",
+      "weight_g": 600
+    }
+  },
+  {
+    "id": "first-19",
+    "set": "first",
+    "kinds": ["new address"],
+    "date": "2025-07-07",
+    "text": "phường Bình Phước Đồng Nai giao đặc khu Phú Quốc An Giang 4kg",
+    "expect": {
+      "from": "Bình Phước, Đồng Nai",
+      "to": "Phú Quốc, An Giang",
+      "weight_g": 4000
+    }
+  },
+  {
+    "id": "first-20",
+    "set": "first",
+    "kinds": ["new address"],
+    "date": "2025-07-07",
+    "text": "từ Phú Cường, Thủ Dầu Một, Bình Dương (cũ) đến phường Sài Gòn mới, HCM, 1.5kg",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Sài Gòn, Hồ Chí Minh",
+      "weight_g": 1500
+    }
+  },
+  {
+    "id": "first-21",
+    "set": "first",
+    "kinds": ["new address"],
+    "date": "2025-07-07",
+    "text": "lấy ở Tân Hưng HCM giao cho khách ở Minh An, Hội An, Quảng Nam 1kg",
+    "expect": {
+      "from": "Tân Hưng, Hồ Chí Minh",
+      "to": "Minh An, Hội An, Quảng Nam",
+      "weight_g": 1000
+    }
+  },
+  {
+    "id": "first-22",
+    "set": "first",
+    "kinds": ["size"],
+    "date": "2025-07-07",
+    "text": "thùng 30x20x20cm nặng 1kg, từ Tân Phú Đồng Xoài Bình Phước đến Bến Nghé Q1 HCM",
+    "expect": {
+      "from": "Tân Phú, Đồng Xoài, Bình Phước",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 1000,
+      "size": [30, 20, 20]
+    }
+  },
+  {
+    "id": "first-23",
+    "set": "first",
+    "kinds": ["delivery first", "size"],
+    "date": "2025-07-07",
+    "text": "Giao đến Bến Thành, Q.1, HCM. Lấy từ Quang Vinh, Biên Hòa, Đồng Nai. Dài 40 rộng 30 cao 10, 2kg",
+    "expect": {
+      "from": "Quang Vinh, Biên Hòa, Đồng Nai",
+      "to": "Bến Thành, Quận 1, Hồ Chí Minh",
+      "weight_g": 2000,
+      "size": [40, 30, 10]
+    }
+  },
+  {
+    "id": "first-24",
+    "set": "first",
+    "kinds": ["noise", "short forms"],
+    "date": "2025-07-07",
+    "text": "Chị Test 0900 000 000, số 12 đường số 5, p Tân Phong q7 hcm gửi cho anh Demo 34 Hàng Đào, HK, HN. 1 ký. COD 350k",
+    "expect": {
+      "from": "Tân Phong, Quận 7, Hồ Chí Minh",
+      "to": "Hàng Đào, Hoàn Kiếm, Hà Nội",
+      "weight_g": 1000
+    }
+  },
+  {
+    "id": "first-25",
+    "set": "first",
+    "kinds": ["short forms", "weight words"],
+    "date": "2025-06-30",
+    "text": "bến nghé q1 → phú cường tdm bd, áo quần nửa ký",
+    "expect": {
+      "from": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "to": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "weight_g": 500
+    }
+  },
+  {
+    "id": "first-26",
+    "set": "first",
+    "kinds": ["incomplete"],
+    "date": "2025-07-07",
+    "text": "gửi 1kg từ quận 1 sài gòn ra Hàng Bạc, Hoàn Kiếm, Hà Nội",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "first-27",
+    "set": "first",
+    "kinds": ["incomplete"],
+    "date": "2025-07-07",
+    "text": "từ Phú Cường, Thủ Dầu Một, Bình Dương đến Đà Nẵng 2kg",
+    "expect": {
+      "ask": ["to"]
+    }
+  },
+  {
+    "id": "first-28",
+    "set": "first",
+    "kinds": ["incomplete"],
+    "date": "2025-07-07",
+    "text": "ship từ Bến Nghé Q1 HCM đến Hàng Bạc Hoàn Kiếm Hà Nội giúp em",
+    "expect": {
+      "ask": ["weight"]
+    }
+  },
+  {
+    "id": "first-29",
+    "set": "first",
+    "kinds": ["not in the data"],
+    "date": "2025-07-07",
+    "text": "gửi 1kg từ Phú Mỹ Hưng Q7 HCM đến Bến Thành Q1 HCM",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "first-30",
+    "set": "first",
+    "kinds": ["not in the data"],
+    "date": "2025-06-30",
+    "text": "1kg từ phường Sài Gòn, TP.HCM đến Hàng Đào, Hoàn Kiếm, Hà Nội",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "first-31",
+    "set": "first",
+    "kinds": ["incomplete"],
+    "date": "2025-07-07",
+    "text": "phí ship bao nhiêu vậy shop?",
+    "expect": {
+      "ask": ["from", "to", "weight"]
+    }
+  },
+  {
+    "id": "first-32",
+    "set": "first",
+    "kinds": ["incomplete", "size"],
+    "date": "2025-07-07",
+    "text": "hộp 30x20 nặng 1kg từ Bến Nghé Q1 HCM đến Tân Quy Q7 HCM",
+    "expect": {
+      "ask": ["size"]
+    }
+  },
+  {
+    "id": "first-33",
+    "set": "first",
+    "kinds": ["incomplete", "delivery first"],
+    "date": "2025-07-07",
+    "text": "cho em gửi về quê ở Bình Phước, lấy hàng ở Tân Phong Q7 HCM, 3kg",
+    "expect": {
+      "ask": ["to"]
+    }
+  },
+  {
+    "id": "messy-01",
+    "set": "messy",
+    "kinds": ["misspelled", "local accent", "wrong accents"],
+    "date": "2025-07-07",
+    "text": "2 ký từ hàn bạc hoàng kím hà lội giao thạch than hải châo đà nẳng",
+    "expect": {
+      "from": "Hàng Bạc, Hoàn Kiếm, Hà Nội",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 2000
+    }
+  },
+  {
+    "id": "messy-02",
+    "set": "messy",
+    "kinds": ["teencode", "misspelled", "noise", "weight words"],
+    "date": "2025-07-07",
+    "text": "shop oi ship dum e ik 😭 kí rữi nha, lay o tan phog q7 sg wa hag dao hoan kim hnoi, thu ho 180k",
+    "expect": {
+      "from": "Tân Phong, Quận 7, Hồ Chí Minh",
+      "to": "Hàng Đào, Hoàn Kiếm, Hà Nội",
+      "weight_g": 1500
+    }
+  },
+  {
+    "id": "messy-03",
+    "set": "messy",
+    "kinds": ["delivery first", "landmark", "telex", "size", "weight words"],
+    "date": "2025-07-07",
+    "text": "giao gần chợ bến thành q1 nhé, lấy ở phus cuowngf tdm bd, thùng 30x20x20 có 8 lạng hà",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Bến Thành, Quận 1, Hồ Chí Minh",
+      "weight_g": 800,
+      "size": [30, 20, 20]
+    }
+  },
+  {
+    "id": "messy-04",
+    "set": "messy",
+    "kinds": ["local accent", "two meanings", "weight words"],
+    "date": "2025-07-07",
+    "text": "2kg3 từ quan dinh biên hoà đn gởi da thạch than hải trâu đn nghen",
+    "expect": {
+      "from": "Quang Vinh, Biên Hòa, Đồng Nai",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 2300
+    }
+  },
+  {
+    "id": "messy-05",
+    "set": "messy",
+    "kinds": ["changed mind", "no accents", "misspelled", "noise", "weight words"],
+    "date": "2025-07-07",
+    "text": "nua ky tu tan wy q7 hcm toi hang bac hn, a nham giao minh ann hoi an qnam moi dung, sdt 0900000000",
+    "expect": {
+      "from": "Tân Quy, Quận 7, Hồ Chí Minh",
+      "to": "Minh An, Hội An, Quảng Nam",
+      "weight_g": 500
+    }
+  },
+  {
+    "id": "messy-06",
+    "set": "messy",
+    "kinds": ["several places fit", "misspelled"],
+    "date": "2025-07-07",
+    "text": "1kg từ hàng bào hoàn kiếm hà nội vô bến nghé q1 hcm",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "messy-07",
+    "set": "messy",
+    "kinds": ["not in the data"],
+    "date": "2025-07-07",
+    "text": "1kg từ hàng gai hoàn kiếm hà nội vô bến nghé q1 hcm",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "messy-08",
+    "set": "messy",
+    "kinds": ["not in the data", "short forms"],
+    "date": "2025-07-07",
+    "text": "gửi 600g từ tân quý tân phú hcm ra hàng đào hoàn kiếm hn",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "messy-09",
+    "set": "messy",
+    "kinds": ["telex"],
+    "date": "2025-07-07",
+    "text": "hafng ddaof hoafn kieesm haf nooij giao qua beens nghes q1 hcm 1kg",
+    "expect": {
+      "from": "Hàng Đào, Hoàn Kiếm, Hà Nội",
+      "to": "Bến Nghé, Quận 1, Hồ Chí Minh",
+      "weight_g": 1000
+    }
+  },
+  {
+    "id": "messy-10",
+    "set": "messy",
+    "kinds": ["teencode", "misspelled", "local accent", "weight words"],
+    "date": "2025-07-07",
+    "text": "z shop giao j lẹ dùm, dươn đôn phú quớc kiên jang ra bến thàn quận 1 sg, 2kg1",
+    "expect": {
+      "from": "Dương Đông, Phú Quốc, Kiên Giang",
+      "to": "Bến Thành, Quận 1, Hồ Chí Minh",
+      "weight_g": 2100
+    }
+  },
+  {
+    "id": "messy-11",
+    "set": "messy",
+    "kinds": ["wrong accents", "weight words", "noise"],
+    "date": "2025-07-07",
+    "text": "bển thành q1 tới tân phú đồng xoài bình phước, nặng 3kí rưỡi, giao trước 5h chiều nha",
+    "expect": {
+      "from": "Bến Thành, Quận 1, Hồ Chí Minh",
+      "to": "Tân Phú, Đồng Xoài, Bình Phước",
+      "weight_g": 3500
+    }
+  },
+  {
+    "id": "messy-12",
+    "set": "messy",
+    "kinds": ["local accent", "misspelled", "weight words"],
+    "date": "2025-07-07",
+    "text": "ht tui ở min an hội an quảng lam, gửi đồ ra thạch thăng hải châu đà nẵng cỡ 1kg4",
+    "expect": {
+      "from": "Minh An, Hội An, Quảng Nam",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 1400
+    }
+  },
+  {
+    "id": "messy-13",
+    "set": "messy",
+    "kinds": ["incomplete", "short forms"],
+    "date": "2025-07-07",
+    "text": "em cần gửi đồ nhẹ tênh à, từ bến nghé q1 hcm tới tân phong q7",
+    "expect": {
+      "ask": ["weight"]
+    }
+  },
+  {
+    "id": "messy-14",
+    "set": "messy",
+    "kinds": ["incomplete", "short forms"],
+    "date": "2025-07-07",
+    "text": "2 thùng từ tân quy q7 sg ra hàng bạc hn",
+    "expect": {
+      "ask": ["weight"]
+    }
+  },
+  {
+    "id": "messy-15",
+    "set": "messy",
+    "kinds": ["incomplete"],
+    "date": "2025-07-07",
+    "text": "từ biên hòa đồng nai tới bến nghe q1 hcm 1kg",
+    "expect": {
+      "ask": ["from"]
+    }
+  },
+  {
+    "id": "messy-16",
+    "set": "messy",
+    "kinds": ["short forms", "two meanings", "size"],
+    "date": "2025-07-07",
+    "text": "PHÚ CƯỜNG TDM BD >> THẠCH THANG HẢI CHÂU ĐN, 40X30X20, 2KG",
+    "expect": {
+      "from": "Phú Cường, Thủ Dầu Một, Bình Dương",
+      "to": "Thạch Thang, Hải Châu, Đà Nẵng",
+      "weight_g": 2000,
+      "size": [40, 30, 20]
+    }
+  },
+  {
+    "id": "messy-17",
+    "set": "messy",
+    "kinds": ["new address", "misspelled"],
+    "date": "2025-07-07",
+    "text": "lấy phường tân hưnq hcm giao phường hoàn kím hà nội 900g",
+    "expect": {
+      "from": "Tân Hưng, Hồ Chí Minh",
+      "to": "Hoàn Kiếm, Hà Nội",
+      "weight_g": 900
+    }
+  }
+]

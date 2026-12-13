@@ -1,0 +1,42 @@
+{
+  "name": "mini-delivery-quote-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coding Challenge 4: price and dispatch quotes across Vietnam's 2025 province merger",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "vitest run -c vitest.integration.config.ts",
+    "examples": "node scripts/examples.mjs",
+    "bench:1m": "node scripts/bench-1m.mjs",
+    "parse": "tsc -p tsconfig.llm-address-parser.json && node dist-llm-address-parser/llm-address-parser/cli.js",
+    "chat": "tsc -p tsconfig.llm-address-parser.json && node dist-llm-address-parser/llm-address-parser/chat-cli.js",
+    "web": "tsc -p tsconfig.llm-address-parser.json && node dist-llm-address-parser/llm-address-parser/web-cli.js",
+    "measure": "tsc -p tsconfig.llm-address-parser.json && node dist-llm-address-parser/llm-address-parser/eval/measure-cli.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
